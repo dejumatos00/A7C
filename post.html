@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A7C · Artigo</title>
+<meta name="description" content="" id="meta-desc" />
+<link rel="stylesheet" href="assets/app.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="grade" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="wordmark" aria-label="A7C, início"><img class="mark" src="assets/logo.png" alt="A7C" /></a>
+  <nav class="nav-center" aria-label="Navegação principal">
+    <ul class="nav-links">
+      <li><a href="index.html#manifesto" data-i18n="nav.manifesto">Manifesto</a></li>
+      <li><a href="index.html#tese" data-i18n="nav.thesis">Tese</a></li>
+      <li><a href="index.html#portfolio" data-i18n="nav.portfolio">Portfólio</a></li>
+      <li><a href="index.html#sobre" data-i18n="nav.about">Sobre</a></li>
+      <li><a href="index.html#newsletter" class="is-active" data-i18n="nav.newsletter">Newsletter</a></li>
+      <li><a href="index.html#contato" data-i18n="nav.contact">Contato</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Idioma"></div>
+  </div>
+</header>
+
+<!-- Article content injected here by JS -->
+<main class="shell" id="main-content">
+
+  <!-- skeleton while loading -->
+  <div id="art-skeleton" class="art-skeleton" aria-hidden="true">
+    <div class="sk-wrap">
+      <span class="sk sk-back"></span>
+      <span class="sk sk-tag"></span>
+      <span class="sk sk-h1a"></span>
+      <span class="sk sk-h1b"></span>
+      <span class="sk sk-meta"></span>
+      <div class="sk-body">
+        <span class="sk sk-line sk-l1"></span>
+        <span class="sk sk-line sk-l2"></span>
+        <span class="sk sk-line sk-l3"></span>
+        <span class="sk sk-line sk-l4"></span>
+        <span class="sk sk-line sk-l2"></span>
+        <span class="sk sk-line sk-l5"></span>
+        <span class="sk sk-line sk-l3"></span>
+        <span class="sk sk-line sk-l1"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- article rendered here -->
+  <article id="article" class="article" style="display:none"></article>
+
+  <!-- not-found state -->
+  <div id="art-notfound" class="art-notfound" style="display:none">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1 class="h1">Artigo não encontrado.</h1>
+      <a href="index.html#newsletter" class="cta" data-i18n="post.back">← Todos os artigos
+        <span class="arrow"></span>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<!-- Comments section (rendered after article) -->
+<section id="comments-section" class="comments-section" style="display:none">
+  <div class="art-col">
+
+    <div class="comm-divider"></div>
+
+    <h2 class="comm-title" data-i18n="post.comm.title">Comentários</h2>
+
+    <div id="comments-list" class="comments-list" aria-live="polite"></div>
+
+    <form id="comment-form" class="comment-form" novalidate>
+      <div class="cf-field">
+        <label class="cf-label" for="cf-name" data-i18n="post.comm.name">Nome</label>
+        <input class="cf-input" type="text" id="cf-name" name="name"
+               required maxlength="80" autocomplete="name" />
+      </div>
+      <div class="cf-field">
+        <label class="cf-label" for="cf-body" data-i18n="post.comm.body">Comentário</label>
+        <textarea class="cf-textarea" id="cf-body" name="body"
+                  required maxlength="2000" rows="5"></textarea>
+      </div>
+      <div class="cf-footer">
+        <button type="submit" class="cf-btn" id="cf-submit">
+          <span class="cf-btn-label" data-i18n="post.comm.send">Enviar</span>
+          <span class="cf-btn-arr">→</span>
+        </button>
+        <p id="cf-status" class="cf-status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+<div class="end" id="page-foot" style="display:none">
+  <div class="wrap">
+    <footer class="foot">
+      <div class="dotline">
+        <span class="wordmark" style="font-size:.78rem">A7C</span>
+        <span class="dot">·</span><span>São Paulo</span>
+        <span class="dot">·</span><span>Bari</span>
+        <span class="dot">·</span><a href="mailto:contato@a7c.io">contato@a7c.io</a>
+      </div>
+      <div class="foot-meta">
+        <span data-i18n="foot.venus" class="muted">Vênus orbita ao contrário, assim como nós.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<style>
+  /* ================================================================
+     ARTICLE PAGE: Modo leitura estilo Marginalian + identidade A7C
+     Fundo preto, tipo serifa no corpo, corpos celestes no fundo.
+     ================================================================ */
+
+  /* --- shared column width --- */
+  .art-col {
+    max-width: 720px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* ---- skeleton ---- */
+  @keyframes sk-pulse {
+    0%,100% { opacity: .4; }
+    50%      { opacity: .15; }
+  }
+  .sk {
+    display: block; border-radius: 2px;
+    background: var(--gray-3);
+    animation: sk-pulse 1.6s ease-in-out infinite;
+  }
+  .art-skeleton { padding-top: clamp(120px,18vh,200px); padding-bottom: 60px; }
+  .sk-wrap { max-width: 720px; margin-inline: auto; padding-inline: var(--gutter); }
+  .sk-back  { height: 10px; width: 140px; margin-bottom: 48px; }
+  .sk-tag   { height: 10px; width: 100px; margin-bottom: 20px; }
+  .sk-h1a   { height: 36px; width: 90%;  margin-bottom: 14px; }
+  .sk-h1b   { height: 36px; width: 65%;  margin-bottom: 28px; }
+  .sk-meta  { height: 10px; width: 200px; margin-bottom: 48px; }
+  .sk-body  { display: flex; flex-direction: column; gap: 12px; }
+  .sk-line  { height: 14px; }
+  .sk-l1    { width: 100%; }
+  .sk-l2    { width: 95%;  }
+  .sk-l3    { width: 88%;  }
+  .sk-l4    { width: 100%; }
+  .sk-l5    { width: 78%;  }
+
+  /* ---- not found ---- */
+  .art-notfound { padding-top: clamp(140px,22vh,240px); padding-bottom: 80px; }
+  .art-notfound .eyebrow { color: var(--gray-1); margin-bottom: 18px; }
+  .art-notfound .h1 { margin-bottom: 36px; }
+
+  /* ---- article header ---- */
+  .art-header {
+    padding-top: clamp(120px, 18vh, 200px);
+    padding-bottom: clamp(32px, 5vh, 56px);
+  }
+  .art-back {
+    display: inline-flex; align-items: center; gap: .5em;
+    font-size: var(--label); letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--gray-1); text-decoration: none;
+    margin-bottom: clamp(36px, 6vh, 64px);
+    transition: color .3s var(--ease), gap .4s var(--ease);
+  }
+  .art-back:hover { color: var(--white); gap: .7em; }
+
+  .art-eyebrow {
+    font-size: var(--label); letter-spacing: 0.34em; text-transform: uppercase;
+    color: var(--gray-1); margin-bottom: 18px;
+  }
+  .art-title {
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    font-weight: 700; letter-spacing: -0.022em; line-height: 1.06;
+    color: var(--white); margin: 0 0 clamp(16px, 2.4vh, 26px);
+    text-wrap: balance;
+    font-family: var(--font);
+  }
+  .art-subtitle {
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    line-height: 1.5; color: #aaaaaa;
+    max-width: 46ch; margin: 0 0 clamp(24px, 3.5vh, 40px);
+    font-family: var(--font);
+  }
+  .art-meta {
+    font-size: var(--label); letter-spacing: 0.26em; text-transform: uppercase;
+    color: var(--gray-1); display: flex; flex-wrap: wrap; gap: .5em;
+  }
+  .art-meta-sep { color: var(--gray-3); }
+
+  /* cover image */
+  .art-cover {
+    margin-top: clamp(28px, 4vh, 48px);
+    width: 100%;
+  }
+  .art-cover img {
+    width: 100%; height: auto; display: block;
+    max-height: 480px; object-fit: cover;
+  }
+
+  /* ---- article divider ---- */
+  .art-rule {
+    border: 0; border-top: 1px solid var(--gray-3);
+    margin: clamp(32px, 5vh, 56px) 0 0;
+  }
+
+  /* ================================================================
+     BODY: serifa Lora, alto espaçamento, leitura confortável
+     ================================================================ */
+  .art-body {
+    padding: clamp(36px, 6vh, 64px) 0 clamp(56px, 10vh, 100px);
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  }
+
+  /* paragraphs */
+  .art-p {
+    font-size: clamp(1rem, 1.55vw, 1.2rem);
+    line-height: 1.84;
+    color: #d2d2d2;
+    margin: 0 0 1.65em;
+    hanging-punctuation: first;
+  }
+  .art-p:first-child::first-letter {
+    float: left;
+    font-size: 3.6em; line-height: .82;
+    font-weight: 600; color: var(--white);
+    margin: .08em .12em 0 0;
+    font-family: 'Lora', Georgia, serif;
+  }
+
+  /* headings within body */
+  .art-h2 {
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 600; line-height: 1.2; letter-spacing: -0.01em;
+    color: var(--white);
+    margin: 2.6em 0 .7em;
+    font-family: var(--font);
+  }
+  .art-h3 {
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-weight: 600; line-height: 1.3;
+    color: var(--white);
+    margin: 2.2em 0 .5em;
+    font-family: var(--font);
+  }
+
+  /* blockquote */
+  .art-bq {
+    margin: 2em 0;
+    padding: 1.2em 0 1.2em clamp(16px, 3vw, 28px);
+    border-left: 2px solid var(--gray-2);
+  }
+  .art-bq p {
+    font-style: italic; color: #aaa;
+    font-size: clamp(.95rem, 1.4vw, 1.1rem);
+    line-height: 1.7; margin: 0;
+  }
+  .art-bq cite {
+    display: block; margin-top: .7em;
+    font-style: normal;
+    font-size: var(--label); letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-1);
+    font-family: var(--font);
+  }
+
+  /* pull quote */
+  .art-pq {
+    margin: 3em 0;
+    padding: 2em 0;
+    border-top: 1px solid var(--gray-3);
+    border-bottom: 1px solid var(--gray-3);
+    text-align: center;
+  }
+  .art-pq::before {
+    content: '\201C';
+    display: block;
+    font-size: clamp(4rem, 8vw, 6rem);
+    line-height: .7;
+    color: var(--gray-3);
+    font-family: Georgia, serif;
+    margin-bottom: .3em;
+  }
+  .art-pq p {
+    font-size: clamp(1.25rem, 2.8vw, 1.8rem);
+    font-style: italic; line-height: 1.45;
+    color: var(--white);
+    max-width: 24ch; margin-inline: auto;
+  }
+
+  /* figure */
+  .art-fig { margin: 2.5em 0; }
+  .art-fig img { width: 100%; height: auto; display: block; }
+  .art-fig figcaption {
+    margin-top: .7em;
+    font-size: var(--label); letter-spacing: 0.14em;
+    color: var(--gray-1);
+    font-family: var(--font); font-style: normal;
+  }
+
+  /* divider */
+  .art-divider {
+    border: 0; border-top: 1px solid var(--gray-3);
+    margin: 3em 0;
+  }
+
+  /* list */
+  .art-list {
+    padding-left: 1.4em; margin: 0 0 1.65em;
+    color: #d2d2d2;
+  }
+  .art-list li {
+    font-size: clamp(1rem, 1.55vw, 1.2rem);
+    line-height: 1.75; margin-bottom: .5em;
+  }
+
+  /* ================================================================
+     COMMENTS
+     ================================================================ */
+  .comments-section {
+    background: rgba(255,255,255,.018);
+    border-top: 1px solid var(--gray-3);
+    padding: clamp(48px, 8vh, 96px) 0 clamp(56px, 10vh, 100px);
+  }
+  .comm-divider { display: none; } /* hidden; the border-top handles it */
+  .comm-title {
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    font-weight: 600; letter-spacing: -0.01em; color: var(--white);
+    margin: 0 0 clamp(28px, 4vh, 48px);
+    font-family: var(--font);
+  }
+
+  /* comment list */
+  .comment-item {
+    padding: clamp(20px, 3.5vh, 32px) 0;
+    border-bottom: 1px solid var(--gray-3);
+  }
+  .comment-item:first-child { border-top: 1px solid var(--gray-3); }
+  .comment-author {
+    font-size: var(--label); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--white); font-weight: 500;
+    margin-bottom: 8px;
+    font-family: var(--font);
+  }
+  .comment-date {
+    display: inline; color: var(--gray-1); font-weight: 400;
+  }
+  .comment-date::before { content: ' · '; }
+  .comment-body {
+    font-size: clamp(.9rem, 1.3vw, 1.05rem);
+    line-height: 1.65; color: #c0c0c0;
+    white-space: pre-wrap; word-break: break-word;
+    font-family: var(--font);
+  }
+  .comment-reply {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,.04);
+    border-left: 2px solid var(--gray-2);
+  }
+  .comment-reply-tag {
+    font-size: var(--label); letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-1); margin-bottom: 6px;
+    font-family: var(--font);
+  }
+  .comment-reply-body {
+    font-size: clamp(.88rem, 1.2vw, 1rem);
+    line-height: 1.6; color: #aaa;
+    font-style: italic;
+    font-family: 'Lora', Georgia, serif;
+    white-space: pre-wrap;
+  }
+  .comments-empty {
+    padding: 24px 0;
+    font-size: var(--label); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gray-1);
+  }
+
+  /* ---- comment form ---- */
+  .comment-form { margin-top: clamp(32px, 5vh, 56px); }
+  .cf-field { margin-bottom: 20px; }
+  .cf-label {
+    display: block; margin-bottom: 8px;
+    font-size: var(--label); letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--gray-1);
+    font-family: var(--font);
+  }
+  .cf-input,
+  .cf-textarea {
+    display: block; width: 100%;
+    background: transparent;
+    border: 1px solid var(--gray-3);
+    border-radius: 0;
+    color: var(--white);
+    font: inherit; font-size: clamp(.92rem, 1.3vw, 1.05rem);
+    padding: 12px 14px;
+    transition: border-color .25s var(--ease);
+    resize: vertical;
+    -webkit-appearance: none;
+  }
+  .cf-input:focus,
+  .cf-textarea:focus {
+    outline: none;
+    border-color: var(--gray-2);
+  }
+  .cf-input::placeholder,
+  .cf-textarea::placeholder { color: var(--gray-2); }
+  .cf-footer { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 8px; }
+  .cf-btn {
+    display: inline-flex; align-items: center; gap: .6em;
+    background: none; border: 1px solid var(--gray-2); color: var(--white);
+    font: inherit; font-size: var(--label); letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 10px 20px; cursor: pointer;
+    transition: background .3s var(--ease), border-color .3s var(--ease), gap .4s var(--ease);
+  }
+  .cf-btn:hover { background: rgba(255,255,255,.06); }
+  .cf-btn:hover .cf-btn-arr { transform: translateX(3px); }
+  .cf-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .cf-btn-arr { display: inline-block; transition: transform .4s var(--ease); }
+  .cf-status {
+    font-size: var(--label); letter-spacing: 0.18em;
+    color: var(--gray-1); transition: color .3s var(--ease);
+  }
+  .cf-status.ok  { color: #7fbe8a; }
+  .cf-status.err { color: #d97070; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 560px) {
+    .art-title { font-size: clamp(1.6rem, 8vw, 2.8rem); }
+    .art-p::first-letter { display: none; float: none; margin: 0; font-size: inherit; }
+    .art-pq { margin: 2em 0; }
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/nav.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script type="module" src="assets/light.js"></script>
+<script>
+(function () {
+  /* luz contida na página de leitura */
+  function dimLight(tries){ if (window.A7CLight) window.A7CLight.set({ intensity: 0.2, mouse: 0.18 }); else if ((tries||0) < 40) setTimeout(function(){ dimLight((tries||0)+1); }, 120); }
+  dimLight(0);
+  /* ---------- nav scroll ---------- */
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('is-scrolled', window.scrollY > 24);
+  }, { passive: true });
+
+  /* ---------- helpers ---------- */
+  function currentLang() {
+    try { return localStorage.getItem('a7c.lang') || 'it'; } catch (e) { return 'it'; }
+  }
+  function t(key) {
+    try {
+      var d = window.A7C_I18N && window.A7C_I18N.dict[currentLang()];
+      return (d && d[key]) || key;
+    } catch (e) { return key; }
+  }
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmtDate(str) {
+    if (!str) return '';
+    var lang = currentLang();
+    var locale = { pt: 'pt-BR', it: 'it-IT', en: 'en-US', es: 'es-ES', la: 'la' }[lang] || 'pt-BR';
+    try {
+      return new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' })
+        .format(new Date(str));
+    } catch (e) { return str.slice(0, 10); }
+  }
+
+  /* ---------- block renderer ---------- */
+  function escInline(s) {
+    /* escape but preserve newlines as <br> */
+    return String(s || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+      .replace(/\n/g, '<br>');
+  }
+
+  function renderBlock(b, idx) {
+    switch (b.type) {
+      case 'paragraph':
+        return '<p class="art-p' + (idx === 0 ? ' art-p--first' : '') + '">'
+          + escInline(b.text) + '</p>';
+
+      case 'heading':
+        var lvl = Math.min(Math.max(parseInt(b.level, 10) || 2, 2), 3);
+        return '<h' + lvl + ' class="art-h' + lvl + '">' + esc(b.text) + '</h' + lvl + '>';
+
+      case 'quote':
+        var cite = b.attribution
+          ? '<cite>' + esc(b.attribution) + '</cite>'
+          : '';
+        return '<blockquote class="art-bq"><p>' + escInline(b.text) + '</p>' + cite + '</blockquote>';
+
+      case 'pullquote':
+        return '<div class="art-pq"><p>' + escInline(b.text) + '</p></div>';
+
+      case 'image':
+        var cap = b.caption
+          ? '<figcaption>' + esc(b.caption) + '</figcaption>'
+          : '';
+        return '<figure class="art-fig">'
+          + '<img src="' + esc(b.url) + '" alt="' + esc(b.caption || '') + '" loading="lazy">'
+          + cap + '</figure>';
+
+      case 'divider':
+        return '<hr class="art-divider">';
+
+      case 'list':
+        var items = (Array.isArray(b.items) ? b.items : [])
+          .map(function (it) { return '<li>' + escInline(it) + '</li>'; }).join('');
+        return '<ul class="art-list">' + items + '</ul>';
+
+      default:
+        return '';
+    }
+  }
+
+  function renderBlocks(blocks) {
+    if (!Array.isArray(blocks) || blocks.length === 0) return '';
+    return blocks.map(renderBlock).join('\n');
+  }
+
+  /* ---------- render post ---------- */
+  function renderPost(post) {
+    /* update meta */
+    document.title = 'A7C · ' + post.title;
+    var md = document.getElementById('meta-desc');
+    if (md) md.setAttribute('content', post.subtitle || post.title);
+
+    /* header */
+    var coverHtml = post.cover_image_url
+      ? '<div class="art-cover"><img src="' + esc(post.cover_image_url)
+        + '" alt="' + esc(post.title) + '" loading="eager"></div>'
+      : '';
+
+    var subtitleHtml = post.subtitle
+      ? '<p class="art-subtitle">' + esc(post.subtitle) + '</p>'
+      : '';
+
+    var author = post.author
+      ? '<span>' + esc(post.author) + '</span><span class="art-meta-sep">·</span>'
+      : '';
+
+    var headerHtml = '<header class="art-header">'
+      + '<div class="art-col">'
+      + '<a href="index.html#newsletter" class="art-back" data-i18n="post.back">'
+      + '← <span>' + esc(t('post.back').replace('← ', '')) + '</span></a>'
+      + '<p class="art-eyebrow">Newsletter</p>'
+      + '<h1 class="art-title">' + esc(post.title) + '</h1>'
+      + subtitleHtml
+      + '<p class="art-meta">'
+      + author
+      + '<time datetime="' + esc(post.published_at || '') + '">' + fmtDate(post.published_at) + '</time>'
+      + '</p>'
+      + coverHtml
+      + '<hr class="art-rule">'
+      + '</div>'
+      + '</header>';
+
+    /* body */
+    var bodyHtml = '<section class="art-body">'
+      + '<div class="art-col">'
+      + renderBlocks(post.body)
+      + '</div>'
+      + '</section>';
+
+    var artEl = document.getElementById('article');
+    artEl.innerHTML = headerHtml + bodyHtml;
+    artEl.style.display = '';
+
+    /* apply i18n to newly injected elements */
+    if (window.A7C_I18N) window.A7C_I18N.apply(currentLang());
+  }
+
+  /* ---------- render comments ---------- */
+  function renderComments(comments) {
+    var list = document.getElementById('comments-list');
+    if (!comments || comments.length === 0) {
+      list.innerHTML = '<p class="comments-empty" data-i18n="post.comm.empty">'
+        + esc(t('post.comm.empty')) + '</p>';
+      return;
+    }
+    list.innerHTML = comments.map(function (c) {
+      var replyHtml = '';
+      if (c.admin_reply) {
+        replyHtml = '<div class="comment-reply">'
+          + '<p class="comment-reply-tag">A7C</p>'
+          + '<p class="comment-reply-body">' + escInline(c.admin_reply) + '</p>'
+          + '</div>';
+      }
+      return '<div class="comment-item">'
+        + '<p class="comment-author">' + esc(c.author_name)
+        + '<span class="comment-date">' + fmtDate(c.created_at) + '</span></p>'
+        + '<p class="comment-body">' + escInline(c.body) + '</p>'
+        + replyHtml
+        + '</div>';
+    }).join('');
+  }
+
+  /* ---------- load comments ---------- */
+  async function loadComments(postId) {
+    var res = await window._sb
+      .from('comments')
+      .select('id, author_name, body, admin_reply, replied_at, created_at')
+      .eq('post_id', postId)
+      .eq('hidden', false)
+      .order('created_at', { ascending: true });
+    renderComments(res.data || []);
+  }
+
+  /* ---------- comment form ---------- */
+  var currentPostId = null;
+
+  function setupForm(postId) {
+    var form = document.getElementById('comment-form');
+    var statusEl = document.getElementById('cf-status');
+    var submitBtn = document.getElementById('cf-submit');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var name = document.getElementById('cf-name').value.trim();
+      var body = document.getElementById('cf-body').value.trim();
+      if (!name || !body) return;
+
+      submitBtn.disabled = true;
+      statusEl.textContent = '';
+      statusEl.className = 'cf-status';
+
+      try {
+        var res = await window._sb.from('comments').insert({
+          post_id: postId,
+          author_name: name,
+          body: body
+        });
+        if (res.error) throw res.error;
+        statusEl.textContent = t('post.comm.ok');
+        statusEl.className = 'cf-status ok';
+        form.reset();
+        await loadComments(postId);
+      } catch (err) {
+        statusEl.textContent = t('post.comm.err');
+        statusEl.className = 'cf-status err';
+      }
+      submitBtn.disabled = false;
+    });
+  }
+
+  /* ---------- main init ---------- */
+  async function init() {
+    var slug = new URLSearchParams(location.search).get('slug');
+
+    if (!slug) {
+      location.replace('index.html#newsletter');
+      return;
+    }
+
+    try {
+      var res = await window._sb
+        .from('posts')
+        .select('*')
+        .eq('slug', slug)
+        .eq('status', 'published')
+        .maybeSingle();
+
+      /* hide skeleton */
+      var skel = document.getElementById('art-skeleton');
+      if (skel) skel.style.display = 'none';
+
+      if (res.error) throw res.error;
+
+      if (!res.data) {
+        /* 404 */
+        document.getElementById('art-notfound').style.display = '';
+        document.getElementById('page-foot').style.display = '';
+        if (window.A7C_I18N) window.A7C_I18N.apply(currentLang());
+        return;
+      }
+
+      var post = res.data;
+      currentPostId = post.id;
+
+      renderPost(post);
+
+      /* show comments section + footer */
+      document.getElementById('comments-section').style.display = '';
+      document.getElementById('page-foot').style.display = '';
+
+      setupForm(post.id);
+      await loadComments(post.id);
+
+    } catch (e) {
+      var skel = document.getElementById('art-skeleton');
+      if (skel) skel.innerHTML = '<div class="sk-wrap" style="padding:60px 0">'
+        + '<p style="color:var(--gray-1);font-size:var(--label);letter-spacing:.2em;text-transform:uppercase">'
+        + 'Erro ao carregar artigo.</p></div>';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+
+</body>
+</html>

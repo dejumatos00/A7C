@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A7C · Capital com alma</title>
+<meta name="description" content="A7C — venture capital em operação contínua desde 1981. Capital com alma: 70+ empresas, três continentes, seis teses." />
+<meta property="og:title" content="A7C · Capital com alma" />
+<meta property="og:description" content="Venture capital desde 1981. Smart money para fundadores que pensam diferente." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+
+<!-- campo de luz líquida (fundo persistente) -->
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="grade" aria-hidden="true"></div>
+
+<!-- NAV global -->
+<header class="nav" id="nav">
+  <a href="#top" class="wordmark" aria-label="A7C, início"><img class="mark" src="assets/logo.png" alt="A7C" /></a>
+  <nav class="nav-center" aria-label="Navegação principal">
+    <ul class="nav-links">
+      <li><a href="#manifesto"  data-i18n="nav.manifesto">Manifesto</a></li>
+      <li><a href="#tese"       data-i18n="nav.thesis">Tese</a></li>
+      <li><a href="#portfolio"  data-i18n="nav.portfolio">Portfólio</a></li>
+      <li><a href="#sobre"      data-i18n="nav.about">Sobre</a></li>
+      <li><a href="#newsletter" data-i18n="nav.newsletter">Newsletter</a></li>
+      <li><a href="#contato"    data-i18n="nav.contact">Contato</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Idioma"></div>
+  </div>
+</header>
+
+<!-- trilho de progresso -->
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+
+<main class="shell" id="top">
+
+  <!-- ============== 01 · HERO ============== -->
+  <section class="hero section" id="hero" data-theme="amber">
+    <div class="wrap hero-inner">
+      <p class="eyebrow reveal" data-i18n="hero.eyebrow">Venture Capital · Desde 1981</p>
+      <h1 class="display hero-title">
+        <span class="reveal" data-i18n="hero.line1" data-hl="last">Capital com alma.</span>
+        <span class="reveal hero-line2" data-i18n="hero.line2" data-hl="num">Há 45 anos. E contando.</span>
+      </h1>
+      <p class="lead reveal hero-lead" data-i18n="hero.lead" data-hl="num">
+        Plataforma de venture capital em operação contínua desde 1981. Mais de 70 empresas investidas, seis categorias de tese, três continentes: smart money para fundadores que pensam diferente.
+      </p>
+      <p class="reveal hero-cta-wrap">
+        <a href="#tese" class="cta">
+          <span class="arrow">→</span>
+          <span data-i18n="hero.cta">Conheça nossa tese</span>
+        </a>
+      </p>
+    </div>
+    <a href="#manifesto" class="scroll-hint reveal" aria-label="Rolar">
+      <span class="scroll-line"></span>
+      <span data-i18n="hero.scroll">Role</span>
+    </a>
+  </section>
+
+  <!-- ============== 02 · MANIFESTO ============== -->
+  <section class="manifesto section" id="manifesto" data-theme="amber">
+    <div class="mani-rail" aria-hidden="true"><span id="maniProgress"></span></div>
+    <header class="wrap mani-head">
+      <p class="eyebrow reveal" data-i18n="nav.manifesto">Manifesto</p>
+      <p class="mani-sub reveal" data-i18n="mani.intro">Sete crenças, uma só órbita.</p>
+    </header>
+    <ol class="mani-acts wrap">
+      <li class="act reveal" data-act="01"><span class="act-no">01</span><div class="act-body"><p class="act-line" data-i18n="mani.1">Pensamos americano. Pensamos italiano. Pensamos brasileiro. Pensamos global.</p><span class="act-tag">Global</span></div></li>
+      <li class="act reveal" data-act="02"><span class="act-no">02</span><div class="act-body"><p class="act-line" data-i18n="mani.2">Acreditamos em tech, real estate e arte.</p><span class="act-tag">Tech · Real Estate · Arte</span></div></li>
+      <li class="act reveal" data-act="03"><span class="act-no">03</span><div class="act-body"><p class="act-line" data-i18n="mani.3">Acreditamos nas mulheres, porque o futuro é feminino.</p><span class="act-tag">Futuro feminino</span></div></li>
+      <li class="act reveal act--apex" data-act="04"><span class="act-no">04</span><div class="act-body"><p class="act-line" data-i18n="mani.4">Vênus, o único planeta feminino: gira ao contrário, não tem lua, e brilha mais que qualquer estrela.</p><span class="act-tag">Vênus</span></div></li>
+      <li class="act reveal" data-act="05"><span class="act-no">05</span><div class="act-body"><p class="act-line" data-i18n="mani.5">A razão é o leme, a emoção é a vela.</p><span class="act-tag">Razão & Emoção</span></div></li>
+      <li class="act reveal" data-act="06"><span class="act-no">06</span><div class="act-body"><p class="act-line" data-i18n="mani.6">O fundador é o arco, a empresa a flecha viva, o futuro o alvo no infinito.</p><span class="act-tag">Arco & Alvo</span></div></li>
+      <li class="act reveal" data-act="07"><span class="act-no">07</span><div class="act-body"><p class="act-line" data-i18n="mani.7">Acreditamos nos Beatles, os profetas do amor.</p><span class="act-tag">Amor</span></div></li>
+    </ol>
+  </section>
+
+  <!-- ============== 03 · TESE ============== -->
+  <section class="tese section" id="tese" data-theme="amber">
+    <div class="wrap page-head">
+      <p class="eyebrow reveal" data-i18n="tese.label">Tese</p>
+      <h2 class="display reveal s1-title" data-i18n="tese.s1.title">Em quem investimos</h2>
+      <p class="lead reveal s1-intro" data-i18n="tese.s1.intro">Procuramos fundadores que pensam diferente: loucos o suficiente para mudar o mundo, maduros o bastante para conduzi-lo. Seis frentes de tese, uma só convicção: capital com alma.</p>
+    </div>
+
+    <div class="wrap cats">
+      <p class="eyebrow section-kicker reveal" data-i18n="tese.s1.kicker">Seis categorias de tese</p>
+      <div class="cat-grid">
+        <article class="card reveal"><span class="card-idx">01</span><span class="card-orb"></span><h3 class="card-title">Tech / Software</h3><p class="card-desc muted" data-i18n="cat.1.d">Telecom &amp; Cybersecurity, nosso maior volume histórico.</p></article>
+        <article class="card reveal"><span class="card-idx">02</span><span class="card-orb"></span><h3 class="card-title">Crypto &amp; Web3</h3><p class="card-desc muted" data-i18n="cat.2.d">Ativos digitais, protocolos e blockchain com utilidade real.</p></article>
+        <article class="card reveal"><span class="card-idx">03</span><span class="card-orb"></span><h3 class="card-title">AI</h3><p class="card-desc muted" data-i18n="cat.3.d">Modelos, aplicações verticais e infraestrutura de inteligência artificial.</p></article>
+        <article class="card reveal"><span class="card-idx">04</span><span class="card-orb"></span><h3 class="card-title">Real Estate</h3><p class="card-desc muted" data-i18n="cat.4.d">Aquisição, desenvolvimento, retrofit e proptech.</p></article>
+        <article class="card reveal"><span class="card-idx">05</span><span class="card-orb"></span><h3 class="card-title">Financial</h3><p class="card-desc muted" data-i18n="cat.5.d">Fintech, gestão de patrimônio e produtos para investidores.</p></article>
+        <article class="card reveal"><span class="card-idx">06</span><span class="card-orb"></span><h3 class="card-title">Art &amp; Fun</h3><p class="card-desc muted" data-i18n="cat.6.d">Arte, cultura, entretenimento: obras como ativo.</p></article>
+      </div>
+    </div>
+
+    <div class="wrap how">
+      <div class="how-head">
+        <h3 class="h1 reveal" data-i18n="tese.s2.title">Como investimos</h3>
+        <p class="eyebrow reveal" data-i18n="tese.s2.kicker">Cinco critérios</p>
+      </div>
+      <ol class="crit-list">
+        <li class="crit reveal"><span class="crit-num">01</span><div class="crit-body"><h4 class="crit-title" data-i18n="crit.1.t">Skin in the game</h4><p class="crit-desc muted" data-i18n="crit.1.d">Risco partilhado. Quem conduz precisa ter algo em jogo.</p></div></li>
+        <li class="crit reveal"><span class="crit-num">02</span><div class="crit-body"><h4 class="crit-title" data-i18n="crit.2.t">Equilíbrio razão–emoção</h4><p class="crit-desc muted" data-i18n="crit.2.d">O rigor do número somado à convicção do instinto.</p></div></li>
+        <li class="crit reveal"><span class="crit-num">03</span><div class="crit-body"><h4 class="crit-title" data-i18n="crit.3.t">Visão de longo prazo</h4><p class="crit-desc muted" data-i18n="crit.3.d">Capital paciente. Pensamos em décadas, não em trimestres.</p></div></li>
+        <li class="crit reveal"><span class="crit-num">04</span><div class="crit-body"><h4 class="crit-title" data-i18n="crit.4.t">Alinhamento de propósito</h4><p class="crit-desc muted" data-i18n="crit.4.d">Investimos onde o propósito do fundador encontra o nosso.</p></div></li>
+        <li class="crit reveal"><span class="crit-num">05</span><div class="crit-body"><h4 class="crit-title" data-i18n="crit.5.t">Capital relacional ativo</h4><p class="crit-desc muted" data-i18n="crit.5.d">Mais que dinheiro: rede, conselho e presença ao longo da jornada.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="wrap pq">
+      <span class="pq-mark reveal"></span>
+      <blockquote class="pq-text reveal" data-i18n="tese.quote">O fundador precisa ter investido em si mesmo antes de pedir que outros invistam nele.</blockquote>
+    </div>
+  </section>
+
+  <!-- ============== 04 · PORTFÓLIO ============== -->
+  <section class="portfolio section" id="portfolio" data-theme="amber">
+    <div class="wrap page-head">
+      <p class="eyebrow reveal" data-i18n="nav.portfolio">Portfólio</p>
+      <h2 class="display reveal" data-i18n="port.title" data-hl="num">70+ investimentos. Desde 1981.</h2>
+      <p class="lead reveal" data-i18n="port.dek">Cada empresa que ajudamos a estruturar, investir e acelerar, em ordem cronológica reversa.</p>
+    </div>
+    <div class="wrap">
+      <div class="pf-bar">
+        <div id="filters" class="filters reveal"></div>
+        <button id="clearFilters" class="pf-clear" type="button">↺ Limpar filtros</button>
+      </div>
+      <p id="count" class="pf-count reveal"></p>
+      <div id="grid" class="pf-grid"></div>
+      <p id="empty" class="pf-empty" style="display:none"></p>
+    </div>
+  </section>
+
+  <!-- ============== 05 · SOBRE / NÚMEROS ============== -->
+  <section class="sobre section" id="sobre" data-theme="amber">
+    <div class="wrap page-head">
+      <p class="eyebrow reveal" data-i18n="sobre.label">Sobre · Desde 1981</p>
+      <h2 class="display reveal head-title" data-i18n="sobre.title">Razão e emoção, em equilíbrio.</h2>
+      <p class="lead reveal head-dek" data-i18n="sobre.dek">A A7C constrói um networking de mentes privilegiadas: investidores e fundadores que unem o rigor do número à convicção do instinto.</p>
+    </div>
+
+    <div class="wrap long long-grid">
+      <p class="eyebrow col-kicker reveal" data-i18n="sobre.track.kicker">Track record</p>
+      <div class="col-body">
+        <p class="prose reveal" data-i18n="sobre.track.p" data-hl="num">Há 45 anos, desde 1981, operamos sem interrupção, atravessando ciclos, crises e reinvenções. Mais de 70 empresas foram estruturadas, investidas e aceleradas pela A7C, em três continentes e seis frentes de tese.</p>
+        <div class="stats3 reveal">
+          <div class="s3"><span class="val" data-count="1981" data-count-plain="1">1981</span><span class="lbl" data-i18n="sobre.stat.1">fundação</span></div>
+          <div class="s3"><span class="val" data-count="45">45</span><span class="lbl" data-i18n="sobre.stat.2">anos contínuos</span></div>
+          <div class="s3"><span class="val" data-count="70" data-count-suffix="+">70+</span><span class="lbl" data-i18n="sobre.stat.3">empresas estruturadas</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap long long-grid">
+      <p class="eyebrow col-kicker reveal" data-i18n="sobre.skin.kicker">Skin in the game</p>
+      <div class="col-body"><p class="prose prose-lg reveal" data-i18n="sobre.skin.p">Exigimos skin in the game de quem recebe nosso capital. O fundador precisa ter investido em si mesmo antes de pedir que outros invistam nele: convicção que atravessa toda a nossa tese.</p></div>
+    </div>
+
+    <div class="wrap long long-grid">
+      <p class="eyebrow col-kicker reveal" data-i18n="sobre.lp.kicker">Para o sócio investidor</p>
+      <div class="col-body">
+        <p class="prose reveal" data-i18n="sobre.lp.intro">Ao sócio investidor pessoa física, a A7C abre uma porta rara:</p>
+        <ol class="offers">
+          <li class="offer reveal"><span class="offer-num">01</span><div><h4 class="offer-t" data-i18n="sobre.lp.1.t">Deal flow proprietário</h4><p class="offer-d muted" data-i18n="sobre.lp.1.d">Acesso antecipado a oportunidades fora do mercado aberto.</p></div></li>
+          <li class="offer reveal"><span class="offer-num">02</span><div><h4 class="offer-t" data-i18n="sobre.lp.2.t">Co-investimento</h4><p class="offer-d muted" data-i18n="sobre.lp.2.d">Participação direta em rodadas selecionadas, lado a lado com a casa.</p></div></li>
+          <li class="offer reveal"><span class="offer-num">03</span><div><h4 class="offer-t" data-i18n="sobre.lp.3.t">Royalties recorrentes</h4><p class="offer-d muted" data-i18n="sobre.lp.3.d">Fluxos de retorno que se acumulam ao longo do tempo.</p></div></li>
+          <li class="offer reveal"><span class="offer-num">04</span><div><h4 class="offer-t" data-i18n="sobre.lp.4.t">Eventos de liquidez</h4><p class="offer-d muted" data-i18n="sobre.lp.4.d">Participação nos momentos de saída e realização de valor.</p></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="wrap long long-grid">
+      <p class="eyebrow col-kicker reveal" data-i18n="sobre.more.kicker">Mais que capital</p>
+      <div class="col-body"><p class="prose prose-lg reveal" data-i18n="sobre.more.p">O que oferecemos não cabe num cheque. É resiliência diante dos ciclos, smart money que abre caminhos e o acesso a uma rede construída ao longo de quatro décadas.</p></div>
+    </div>
+
+    <div class="wrap legacy">
+      <span class="legacy-orb reveal"></span>
+      <p class="legacy-text reveal" data-i18n="sobre.legacy">No fim, investimos em legado: em empresas e pessoas feitas para durar, e em relações que se medem em décadas, não em trimestres.</p>
+    </div>
+  </section>
+
+  <!-- ============== 06 · NEWSLETTER ============== -->
+  <section class="news section" id="newsletter" data-theme="amber">
+    <div class="wrap page-head">
+      <p class="eyebrow reveal" data-i18n="news.eyebrow">Ensaios &amp; Ideias</p>
+      <h2 class="display reveal" data-i18n="nav.newsletter">Newsletter</h2>
+      <p class="lead reveal" data-i18n="news.lead">Publicado quando há algo a dizer.</p>
+    </div>
+    <div class="wrap">
+      <div id="posts-list" class="posts-list" aria-live="polite">
+        <div class="post-skel"><span class="sk sk-dt"></span><span class="sk sk-ti"></span><span class="sk sk-sb"></span></div>
+        <div class="post-skel"><span class="sk sk-dt"></span><span class="sk sk-ti"></span></div>
+        <div class="post-skel"><span class="sk sk-dt"></span><span class="sk sk-ti"></span><span class="sk sk-sb"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 07 · CONTATO ============== -->
+  <section class="ct section" id="contato" data-theme="amber">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="nav.contact">Contato</p>
+      <h2 class="display reveal ct-title" data-i18n="ct.title">Vamos conversar.</h2>
+      <p class="lead reveal ct-lead" data-i18n="ct.lead">Três caminhos. Uma conversa.</p>
+      <div class="paths">
+        <a class="path reveal" href="mailto:contato@a7c.io?subject=Founders"><span class="path-idx">01</span><span class="path-orb"></span><span class="path-who" data-i18n="ct.1.who">Founders</span><span class="path-act"><span class="arrow">→</span><span data-i18n="ct.1.act">Apresente sua empresa</span></span></a>
+        <a class="path reveal" href="mailto:contato@a7c.io?subject=Socios%20investidores"><span class="path-idx">02</span><span class="path-orb"></span><span class="path-who" data-i18n="ct.2.who">Sócios investidores</span><span class="path-act"><span class="arrow">→</span><span data-i18n="ct.2.act">Saiba mais sobre as condições</span></span></a>
+        <a class="path reveal" href="mailto:contato@a7c.io?subject=Parceiros%20institucionais"><span class="path-idx">03</span><span class="path-orb"></span><span class="path-who" data-i18n="ct.3.who">Parceiros institucionais</span><span class="path-act"><span class="arrow">→</span><span data-i18n="ct.3.act">Vamos nos apresentar</span></span></a>
+      </div>
+      <p class="ct-direct reveal"><a class="cta cta--ghost" href="mailto:contato@a7c.io"><span class="arrow">→</span><span>contato@a7c.io</span></a></p>
+    </div>
+  </section>
+
+  <!-- ============== RODAPÉ ============== -->
+  <footer class="foot-wrap" id="footer">
+    <div class="wrap">
+      <div class="foot">
+        <div class="dotline">
+          <span class="wordmark" style="font-size:.82rem">A7C</span>
+          <span class="dot">·</span><span>São Paulo</span>
+          <span class="dot">·</span><span>Bari</span>
+          <span class="dot">·</span><a href="mailto:contato@a7c.io">contato@a7c.io</a>
+        </div>
+        <div class="foot-meta"><span data-i18n="foot.venus" class="muted">Vênus orbita ao contrário, assim como nós.</span></div>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- modal de detalhe do portfólio -->
+<div class="pmodal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="pmodal-scrim" data-close></div>
+  <div class="pmodal-panel">
+    <button class="pmodal-x" data-close aria-label="Fechar">×</button>
+    <div id="modalBody" class="pmodal-body"></div>
+  </div>
+</div>
+
+<!-- ===== scripts ===== -->
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="assets/light.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase.js"></script>
+<script src="assets/portfolio-data.js"></script>
+<script src="assets/portfolio-render.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
